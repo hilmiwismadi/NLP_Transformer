@@ -39,6 +39,7 @@ laporan.md
 
 # Task brief (internal only)
 task-brief.txt
+GITHUB_PUSH_GUIDE.txt
 
 # Test folder if empty
 tests/
@@ -47,3 +48,8 @@ tests/
 build/
 dist/
 *.egg-info/
+
+# Testing
+test_multihead_attention.py
+demo.py
+laporan.pdf

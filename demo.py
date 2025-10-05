@@ -1,4 +1,5 @@
 import numpy as np
+import time
 from src.transformer_decoder import TransformerDecoder
 
 def demo_transformer():
@@ -28,6 +29,11 @@ def demo_transformer():
         max_seq_len=max_seq_len,
         seed=42
     )
+
+    # Set random seed SETELAH model diinisialisasi (model pakai seed=42 internal)
+    random_seed = int(time.time() * 1000) % (2**32)
+    np.random.seed(random_seed)
+    print(f"Random seed untuk input: {random_seed}\n")
 
     batch_size = 2
     seq_len = 10
@@ -68,13 +74,16 @@ def demo_transformer():
     print(mask[0])
 
     print("\n4. Testing Attention Weights:")
+    # Generate random input (akan berbeda setiap run karena seed sudah di-reset)
     sample_input = np.random.randn(1, 5, embed_dim)
     sample_mask = create_causal_mask(1, 5)
     attn_output, attn_weights = model.decoder_blocks[0].multi_head_attn(
         sample_input, sample_input, sample_input, sample_mask
     )
+    print(f"   Sample input mean: {sample_input.mean():.6f}")
     print(f"   Attention output shape: {attn_output.shape}")
     print(f"   Attention weights shape: {attn_weights.shape}")
+    print(f"   Attention weights sample (head 0, row 0): {attn_weights[0, 0, 0]}")
 
     print("\n=== Demo Selesai ===")
     print("Model berhasil dijalankan tanpa error!")
