@@ -1,0 +1,49 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environment
+venv/
+env/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Claude Code
+.claude/
+
+# OS files
+.DS_Store
+Thumbs.db
+nul
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# PDF generation scripts (keep only the final PDF)
+generate_pdf.py
+create_pdf_simple.py
+
+# Markdown source (keep only PDF)
+laporan.md
+
+# Task brief (internal only)
+task-brief.txt
+
+# Test folder if empty
+tests/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
